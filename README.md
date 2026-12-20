@@ -134,6 +134,8 @@ Read or change the code, or review a design.
 | [docs/mutation-catalogue.md](docs/mutation-catalogue.md) | The mutation catalogue and baseline: which mutations were applied by hand, and what the tests caught |
 | [docs/automerge.md](docs/automerge.md) | How the pull-request automerge bot decides whether to merge or leave guidance |
 | [docs/sep-asset-safety-attestation.md](docs/sep-asset-safety-attestation.md) | Draft SEP for the asset safety attestation interface |
+| [docs/NOTES_608_767.md](docs/NOTES_608_767.md) | Contributor tracking notes: serve replay, Horizon failover and verdict/resilience issues (#608, #721, #736, #767) |
+| [docs/NOTES_762_786.md](docs/NOTES_762_786.md) | Contributor tracking notes: attester and release hygiene issues (#762, #765, #776, #786) |
 | [docs/sessions/2026-08-10-mvp-core.md](docs/sessions/2026-08-10-mvp-core.md) | Session log: empty repo to a working scanner, eval and contract |
 | [docs/sessions/2026-08-15-testnet-deployment.md](docs/sessions/2026-08-15-testnet-deployment.md) | Session log: the contract from passing local tests to live on testnet |
 | [docs/sessions/2026-09-17-audit-and-provenance.md](docs/sessions/2026-09-17-audit-and-provenance.md) | Session log: an integrity audit of what is merged and how to reproduce it |

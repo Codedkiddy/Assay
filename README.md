@@ -76,6 +76,7 @@ Call `get_safety`, run the binary, consume the API.
 | [docs/checks.md](docs/checks.md) | Each mechanic Assay checks, and what it can and cannot conclude |
 | [docs/environment.md](docs/environment.md) | Every `ASSAY_*` environment variable: who reads it, its default and meaning, and the two meanings of `ASSAY_NETWORK` |
 | [docs/networks.md](docs/networks.md) | How each check behaves on testnet: choosing the network, undetermined rules, the evidence binding and the `ASSAY_NETWORK` caveat |
+| [docs/testnet-quickstart.md](docs/testnet-quickstart.md) | Issue a clawback asset on testnet, scan it with `-network testnet`, and see what adding a `home_domain` changes |
 | [docs/cli.md](docs/cli.md) | The `assay` binary: scan, attestation, verify, diff, history, serve |
 | [docs/api.md](docs/api.md) | Every HTTP endpoint, and the JSON each one returns |
 | [docs/serving.md](docs/serving.md) | Operating `assay serve`: flags, history state and backups, probes, metrics, rate limits, reverse proxy, hardened systemd unit |

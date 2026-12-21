@@ -586,6 +586,36 @@ func TestABIDriftAttestedEventShape(t *testing.T) {
 	})
 }
 
+// TestABIDriftAttestorEventShapes pins the multi-attestor events. The attestor
+// is a topic, first, so that an indexer can filter on who is speaking before
+// reading what they say.
+func TestABIDriftAttestorEventShapes(t *testing.T) {
+	src, err := os.ReadFile(contractSourcePath(t))
+	if err != nil {
+		t.Fatalf("read contract source: %v", err)
+	}
+
+	assertStructShape(t, "AttestedBy", parseRustFields(t, string(src), "AttestedBy"), []rustField{
+		{name: "attestor", typ: "Address", topic: true},
+		{name: "asset", typ: "Address", topic: true},
+		{name: "severity", typ: "u32"},
+		{name: "flags", typ: "u32"},
+		{name: "evidence_hash", typ: "BytesN<32>"},
+		{name: "attested_at", typ: "u64"},
+		{name: "preimage_version", typ: "u32"},
+	})
+	assertStructShape(t, "RevokedBy", parseRustFields(t, string(src), "RevokedBy"), []rustField{
+		{name: "attestor", typ: "Address", topic: true},
+		{name: "asset", typ: "Address", topic: true},
+		{name: "revoked_at", typ: "u64"},
+	})
+	for _, label := range []string{`topics = ["attest_as"]`, `topics = ["revoke_as"]`} {
+		if !strings.Contains(string(src), label) {
+			t.Errorf("no event declares %s", label)
+		}
+	}
+}
+
 // TestABIDriftEventFieldNames checks the event payload field names the Go
 // decoder reads against the Rust event structs it decodes. The decoder looks
 // fields up by literal name, so a rename on either side silently drops data

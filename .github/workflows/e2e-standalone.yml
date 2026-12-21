@@ -58,17 +58,16 @@ jobs:
         working-directory: assay-contracts
         run: rustup toolchain install
 
-      # Soroban SDK 29 emits protocol-29 contracts, which a protocol-28 host
-      # rejects during deploy simulation (WasmVm, InvalidInput). Run the local
-      # ledger at protocol 29 and keep Quickstart pinned (action commit and
-      # versioned image tag) so its Core/RPC versions cannot drift
-      # independently.
+      # Soroban SDK 30 emits protocol-30 contracts, which an older host rejects
+      # during deploy simulation (WasmVm, InvalidInput). Run the local ledger at
+      # protocol 30 and keep Quickstart pinned (action commit and versioned image
+      # tag) so its Core/RPC versions cannot drift independently.
       - name: start local Stellar network
         uses: stellar/quickstart@a1ebfcf341d036d8b71559d5d3eec3a4f546193c # main 2026-11-20 (no release tags)
         with:
-          tag: v695-b1655.1-latest
+          tag: v697-b1725.1-latest
           network: local
-          protocol_version: "29"
+          protocol_version: "30"
           enable: core,rpc,horizon
           enable_logs: "false"
 
